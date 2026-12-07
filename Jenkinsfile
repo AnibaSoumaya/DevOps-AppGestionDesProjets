@@ -1,20 +1,21 @@
 pipeline {
     agent any
-    tools {
-        jdk 'JAVA_HOME'
-        maven 'M2_HOME'
-    }
     stages {
-        stage('Checkout') {
+        stage('Checkout Code') {
             steps {
-                checkout scm
+                git 'https://github.com/AnibaSoumaya/DevOps-AppGestionDesProjets.git'
             }
         }
-        stage('Compile') {
+        stage('Compile Backend') {
             steps {
                 dir('backend') {
-                    sh 'mvn compile'
+                    sh 'mvn clean package -DskipTests'
                 }
+            }
+        }
+        stage('Deploy with Docker Compose') {
+            steps {
+                sh 'docker compose up -d --build'
             }
         }
     }
