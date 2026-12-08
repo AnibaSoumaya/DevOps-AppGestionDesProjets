@@ -31,6 +31,9 @@
         <url/>
     </scm>
     <properties>
+         <sonar.host.url>http://192.168.33.10:9000</sonar.host.url>
+         <sonar.projectKey>backend-app</sonar.projectKey>
+         <sonar.login>sqp_4541669f63265530370612f3d30d82f72e736ede</sonar.login>
         <java.version>17</java.version>
     </properties>
     <dependencies>
